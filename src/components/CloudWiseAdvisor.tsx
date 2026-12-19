@@ -8,11 +8,13 @@ import { WorkloadForm } from "@/components/WorkloadForm";
 import { RecommendationCard } from "@/components/RecommendationCard";
 import { CostComparisonTable } from "@/components/CostComparisonTable";
 import { ElasticitySimulator } from "@/components/ElasticitySimulator";
+import { SaveScenarioBar } from "@/components/SaveScenarioBar";
 
 export function CloudWiseAdvisor() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [estimate, setEstimate] = useState<EstimateResult | null>(null);
+  const [lastInput, setLastInput] = useState<WorkloadInput | null>(null);
 
   async function handleEstimate(input: WorkloadInput) {
     setLoading(true);
@@ -27,12 +29,15 @@ export function CloudWiseAdvisor() {
       if (!response.ok) {
         setError(data?.error ?? "Could not calculate estimate. Please check your inputs.");
         setEstimate(null);
+        setLastInput(null);
         return;
       }
       setEstimate(data as EstimateResult);
+      setLastInput(input);
     } catch {
       setError("Network error while contacting /api/estimate. Please try again.");
       setEstimate(null);
+      setLastInput(null);
     } finally {
       setLoading(false);
     }
@@ -52,8 +57,9 @@ export function CloudWiseAdvisor() {
         </div>
       )}
 
-      {estimate && (
+      {estimate && lastInput && (
         <div className="space-y-6">
+          <SaveScenarioBar input={lastInput} />
           <RecommendationCard recommendation={estimate.recommendation} />
           <CostComparisonTable costs={estimate.costs} />
           <ElasticitySimulator
