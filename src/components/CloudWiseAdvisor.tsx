@@ -1,0 +1,62 @@
+"use client";
+
+import { useState } from "react";
+import { AlertCircle } from "lucide-react";
+import type { EstimateResult } from "@/lib/engine";
+import type { WorkloadInput } from "@/lib/validation";
+import { WorkloadForm } from "@/components/WorkloadForm";
+import { RecommendationCard } from "@/components/RecommendationCard";
+import { CostComparisonTable } from "@/components/CostComparisonTable";
+
+export function CloudWiseAdvisor() {
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [estimate, setEstimate] = useState<EstimateResult | null>(null);
+
+  async function handleEstimate(input: WorkloadInput) {
+    setLoading(true);
+    setError(null);
+    try {
+      const response = await fetch("/api/estimate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(input),
+      });
+      const data = await response.json();
+      if (!response.ok) {
+        setError(data?.error ?? "Could not calculate estimate. Please check your inputs.");
+        setEstimate(null);
+        return;
+      }
+      setEstimate(data as EstimateResult);
+    } catch {
+      setError("Network error while contacting /api/estimate. Please try again.");
+      setEstimate(null);
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  return (
+    <div className="space-y-6">
+      <WorkloadForm onEstimate={handleEstimate} loading={loading} />
+
+      {error && (
+        <div
+          role="alert"
+          className="flex items-center gap-2 rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700"
+        >
+          <AlertCircle className="h-4 w-4 shrink-0" />
+          <span>{error}</span>
+        </div>
+      )}
+
+      {estimate && (
+        <div className="space-y-6">
+          <RecommendationCard recommendation={estimate.recommendation} />
+          <CostComparisonTable costs={estimate.costs} />
+        </div>
+      )}
+    </div>
+  );
+}
