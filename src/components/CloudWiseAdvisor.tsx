@@ -9,6 +9,9 @@ import { RecommendationCard } from "@/components/RecommendationCard";
 import { CostComparisonTable } from "@/components/CostComparisonTable";
 import { ElasticitySimulator } from "@/components/ElasticitySimulator";
 import { SaveScenarioBar } from "@/components/SaveScenarioBar";
+import { BreakEvenChart } from "@/components/BreakEvenChart";
+import { MixedPlanCard } from "@/components/MixedPlanCard";
+import { PrintReportButton } from "@/components/PrintReportButton";
 
 export function CloudWiseAdvisor() {
   const [loading, setLoading] = useState(false);
@@ -70,6 +73,10 @@ export function CloudWiseAdvisor() {
 
       {estimate && lastInput && (
         <div ref={resultsRef} className="scroll-mt-20 space-y-6">
+          <div className="no-print flex flex-wrap items-center justify-between gap-2">
+            <h2 className="text-lg font-semibold text-slate-900">Analysis Results</h2>
+            <PrintReportButton />
+          </div>
           <SaveScenarioBar input={lastInput} />
           <RecommendationCard recommendation={estimate.recommendation} />
           <CostComparisonTable costs={estimate.costs} />
@@ -82,6 +89,8 @@ export function CloudWiseAdvisor() {
             }
             paasSimulation={estimate.paasElasticity}
           />
+          <BreakEvenChart breakEven={estimate.breakEven} />
+          <MixedPlanCard mixedPlan={estimate.mixedPlan} />
         </div>
       )}
     </div>

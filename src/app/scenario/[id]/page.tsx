@@ -5,7 +5,10 @@ import { getScenarioById, isDatabaseConfigured } from "@/lib/db";
 import { RecommendationCard } from "@/components/RecommendationCard";
 import { CostComparisonTable } from "@/components/CostComparisonTable";
 import { ElasticitySimulator } from "@/components/ElasticitySimulator";
+import { BreakEvenChart } from "@/components/BreakEvenChart";
+import { MixedPlanCard } from "@/components/MixedPlanCard";
 import { CopyLinkButton } from "@/components/CopyLinkButton";
+import { PrintReportButton } from "@/components/PrintReportButton";
 
 export const dynamic = "force-dynamic";
 
@@ -61,7 +64,16 @@ export default async function ScenarioDetailPage({
           </p>
         </div>
 
-        <CopyLinkButton path={`/scenario/${scenario.id}`} />
+        <div className="no-print flex flex-wrap items-center gap-2">
+          <CopyLinkButton path={`/scenario/${scenario.id}`} />
+          <Link
+            href={`/scenario/${scenario.id}/report`}
+            className="inline-flex items-center rounded-lg border border-teal-300 bg-teal-50 px-3 py-1.5 text-xs font-medium text-teal-800 transition hover:bg-teal-100"
+          >
+            Print report view
+          </Link>
+          <PrintReportButton label="Export PDF" />
+        </div>
       </div>
 
       {/* Input summary strip */}
@@ -100,6 +112,8 @@ export default async function ScenarioDetailPage({
         iaasLabel={iaasLabel}
         paasSimulation={result.paasElasticity}
       />
+      <BreakEvenChart breakEven={result.breakEven} />
+      <MixedPlanCard mixedPlan={result.mixedPlan} />
     </div>
   );
 }
