@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { AlertCircle } from "lucide-react";
 import type { EstimateResult } from "@/lib/engine";
 import type { WorkloadInput } from "@/lib/validation";
@@ -15,6 +15,7 @@ export function CloudWiseAdvisor() {
   const [error, setError] = useState<string | null>(null);
   const [estimate, setEstimate] = useState<EstimateResult | null>(null);
   const [lastInput, setLastInput] = useState<WorkloadInput | null>(null);
+  const resultsRef = useRef<HTMLDivElement>(null);
 
   async function handleEstimate(input: WorkloadInput) {
     setLoading(true);
@@ -34,6 +35,9 @@ export function CloudWiseAdvisor() {
       }
       setEstimate(data as EstimateResult);
       setLastInput(input);
+      requestAnimationFrame(() => {
+        resultsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
     } catch {
       setError("Network error while contacting /api/estimate. Please try again.");
       setEstimate(null);
@@ -57,8 +61,15 @@ export function CloudWiseAdvisor() {
         </div>
       )}
 
+      {loading && !estimate && (
+        <div className="space-y-4">
+          <div className="h-36 animate-pulse rounded-2xl border border-slate-200 bg-slate-100" />
+          <div className="h-56 animate-pulse rounded-2xl border border-slate-200 bg-slate-100" />
+        </div>
+      )}
+
       {estimate && lastInput && (
-        <div className="space-y-6">
+        <div ref={resultsRef} className="scroll-mt-20 space-y-6">
           <SaveScenarioBar input={lastInput} />
           <RecommendationCard recommendation={estimate.recommendation} />
           <CostComparisonTable costs={estimate.costs} />
