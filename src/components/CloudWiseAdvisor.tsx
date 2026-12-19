@@ -7,6 +7,7 @@ import type { WorkloadInput } from "@/lib/validation";
 import { WorkloadForm } from "@/components/WorkloadForm";
 import { RecommendationCard } from "@/components/RecommendationCard";
 import { CostComparisonTable } from "@/components/CostComparisonTable";
+import { ElasticitySimulator } from "@/components/ElasticitySimulator";
 
 export function CloudWiseAdvisor() {
   const [loading, setLoading] = useState(false);
@@ -55,6 +56,15 @@ export function CloudWiseAdvisor() {
         <div className="space-y-6">
           <RecommendationCard recommendation={estimate.recommendation} />
           <CostComparisonTable costs={estimate.costs} />
+          <ElasticitySimulator
+            iaasSimulation={estimate.elasticity}
+            iaasLabel={
+              estimate.costs.onDemandIaasVariants.find(
+                (v) => v.size === estimate.costs.chosenOnDemandVm,
+              )?.label ?? "VM"
+            }
+            paasSimulation={estimate.paasElasticity}
+          />
         </div>
       )}
     </div>
