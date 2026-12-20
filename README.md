@@ -204,7 +204,8 @@ See [`db/001_init.sql`](db/001_init.sql). The app also runs an idempotent `CREAT
 - **Live Demo:** https://cloudwise-brown.vercel.app
 - **Health Endpoint:** https://cloudwise-brown.vercel.app/health
 - **GitHub Repository:** https://github.com/x-manish94/cloudwise
-- **Demo Video:** PASTE_YOUR_UNLISTED_YOUTUBE_OR_DRIVE_LINK_HERE
+- **Demo Video:** 
+https://drive.google.com/file/d/1wftz3pCQ7dMtH-OqsOT_V5-H7pRF-GOK/view?usp=drivesdk
 
 ---
 
