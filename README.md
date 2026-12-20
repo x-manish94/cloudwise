@@ -1,18 +1,18 @@
-# CloudWise
+CloudWise
 
-## 1. Project Overview
+1. Project Overview
 
-- **Project:** CloudWise
-- **Name:** `[YOUR_NAME]`
-- **Roll Number:** `[YOUR_ROLL_NO]`
-- **Problem Statement:** ABES Engineering College — Cloud Hackathon 2026, Problem 2
-- **Summary:** Cloud service-model, deployment, elasticity, and monthly cost advisor with shareable scenario comparisons.
+- Project: CloudWise
+- Name: Manish Verma
+- Roll Number: 2500320100688
+- Problem Statement: ABES Engineering College — Cloud Hackathon 2026, Problem 2
+- Summary: Cloud service-model, deployment, elasticity, and monthly cost advisor with shareable scenario comparisons.
 
 *(12 words)*
 
 ---
 
-## 2. System Parameters
+2. System Parameters
 
 Every sizing constant, pricing rate, and modelling assumption lives in a single config file: [`src/config/params.ts`](src/config/params.ts). No magic numbers are hardcoded anywhere else in the codebase.
 
@@ -42,13 +42,15 @@ Every sizing constant, pricing rate, and modelling assumption lives in a single 
 
 ---
 
-## 3. Technical Architecture
+3. Technical Architecture
 
 | Layer | Technology | Where It Runs | Service Model | Why Chosen |
 | --- | --- | --- | --- | --- |
 | **Frontend** | Next.js App Router, React, TypeScript, Tailwind CSS, Recharts | Vercel Edge / CDN + Browser | **SaaS** (delivered to end users) | Zero-ops deployment, responsive UI, interactive step and break-even charts. |
 | **Backend API** | Next.js Serverless Route Handlers (`/api/*`, `/health`) | Vercel Serverless Functions | **PaaS** | Auto-scaling on demand, stateless pure-compute pricing engine, zero server patching. |
 | **Database** | Neon Postgres (`@neondatabase/serverless` HTTP driver) | Neon Serverless Cloud | **Managed Database Service (DBaaS)** | Scales to zero when idle, HTTP queries avoid persistent TCP pool exhaustion in serverless functions. |
+
+![Architecture diagram](docs/architecture.png)
 
 ```mermaid
 flowchart LR
@@ -199,10 +201,10 @@ See [`db/001_init.sql`](db/001_init.sql). The app also runs an idempotent `CREAT
 
 ## 7. Important Links
 
-- **Live Demo:** `[https://your-cloudwise-app.vercel.app]`
-- **Health Endpoint:** `[https://your-cloudwise-app.vercel.app/health]`
-- **GitHub Repository:** `[https://github.com/your-username/cloudwise]`
-- **Demo Video:** `[https://youtu.be/your-demo-video]`
+- **Live Demo:** https://cloudwise-brown.vercel.app
+- **Health Endpoint:** https://cloudwise-brown.vercel.app/health
+- **GitHub Repository:** https://github.com/x-manish94/cloudwise
+- **Demo Video:** PASTE_YOUR_UNLISTED_YOUTUBE_OR_DRIVE_LINK_HERE
 
 ---
 
